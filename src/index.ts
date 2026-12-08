@@ -10,11 +10,12 @@ import { scheduleCommand } from "./commands/schedule.ts";
 import { notificationsCommand } from "./commands/notifications/index.ts";
 import { checkinCommand } from "./commands/checkin/index.ts";
 import { checkForUpdate } from "./lib/update-check.ts";
+import pkg from "../package.json";
 
 const main = defineCommand({
   meta: {
     name: "flexhr",
-    version: "0.1.0",
+    version: (pkg as { version?: string }).version,
     description: "CLI for Flex HR (flex.team)",
   },
   subCommands: {
